@@ -28,9 +28,13 @@
     .santa-donation h2::before { content: ''; display: inline-block; width: 34px; height: 2px; margin: 0 12px 7px 0; background: #ff6268; }
     .santa-donation h2::after { content: ''; display: inline-block; width: 34px; height: 2px; margin: 0 0 7px 12px; background: #ff6268; }
     .santa-donation p { margin: 0 0 24px; color: #d5d8e2; line-height: 1.55; font-size: 15px; }
-    .santa-amount { display: flex; align-items: center; margin: 0 0 18px; border: 1px solid #525969; border-radius: 10px; background: #0d121d; overflow: hidden; }
-    .santa-amount span { padding-left: 13px; color: #ffe0a3; font-weight: 800; }
-    .santa-amount input { width: 100%; border: 0; outline: 0; padding: 11px 12px 11px 7px; color: white; background: transparent; font: inherit; }
+    .santa-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 0 0 13px; }
+    .santa-preset { padding: 13px 8px; border-color: #596277; background: #0d121d; color: #d9e3f2; font-size: 16px; }
+    .santa-preset.is-selected { border-color: #ff6874; background: #922c3e; color: white; box-shadow: 0 0 0 2px #ff687433; }
+    .santa-amount { display: flex; align-items: center; margin: 0 0 22px; border: 1px solid #596277; border-radius: 11px; background: #0d121d; overflow: hidden; }
+    .santa-amount span { padding-left: 16px; color: #ffe0a3; font-size: 20px; font-weight: 800; }
+    .santa-amount input { width: 100%; border: 0; outline: 0; padding: 14px 14px 14px 9px; color: white; background: transparent; font: inherit; font-size: 18px; }
+    .santa-amount-label { display: block; margin: 0 0 7px; color: #9faabd; font-size: 12px; text-align: left; }
     .santa-donation-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .santa-donation-actions button:first-child { background: #b52e43; border-color: #e06470; }
     .santa-donation small { display: block; margin-top: 16px; color: #9299aa; font-size: 11px; }
@@ -66,12 +70,18 @@
       <div class="santa-art" aria-hidden="true"><i class="santa-mark"></i></div>
       <h2>Become a Santa</h2>
       <p>Support a small Christmas gift for someone who needs one.</p>
-      <label class="santa-amount"><span>$</span><input id="donation-amount" type="number" min="1" max="5000" step="1" value="2" inputmode="decimal" aria-label="Donation amount in US dollars"></label>
+      <div class="santa-presets" aria-label="Donation amount presets"><button class="santa-preset is-selected" type="button" data-amount="1">$1</button><button class="santa-preset" type="button" data-amount="5">$5</button><button class="santa-preset" type="button" data-amount="10">$10</button><button class="santa-preset" type="button" data-amount="25">$25</button></div>
+      <label class="santa-amount-label" for="donation-amount">Or choose another amount</label><label class="santa-amount"><span>$</span><input id="donation-amount" type="number" min="1" max="5000" step="1" value="1" inputmode="decimal" aria-label="Custom donation amount in US dollars"></label>
       <div class="santa-donation-actions"><button id="donate-gift" type="button">BECOME A SANTA</button><button id="play-again" type="button">PLAY AGAIN</button></div>
       <small>Optional support · The game is free to play.</small>
     </div>`;
     document.querySelector('#play-again').onclick = () => { start.style.display = ''; reset(); };
     document.querySelector('#donate-gift').onclick = donate;
+    document.querySelectorAll('.santa-preset').forEach(preset => preset.onclick = () => {
+      document.querySelector('#donation-amount').value = preset.dataset.amount;
+      document.querySelectorAll('.santa-preset').forEach(item => item.classList.toggle('is-selected', item === preset));
+    });
+    document.querySelector('#donation-amount').oninput = () => document.querySelectorAll('.santa-preset').forEach(item => item.classList.remove('is-selected'));
     overlay.style.display = 'flex';
   };
 
