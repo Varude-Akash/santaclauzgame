@@ -4,13 +4,15 @@
     html, body { min-height: 100%; }
     body { overflow-x: hidden; }
     main { width: 100vw !important; min-height: 100vh; border-radius: 0 !important; box-sizing: border-box; }
+    main > div[style*="position:relative"] { flex: 1; display: flex; align-items: center; justify-content: center; }
+    canvas { box-shadow: 0 18px 50px #0006; }
     #fullscreen { padding: 8px 12px; font-size: 12px; }
-    .santa-donation { max-width: 430px; padding: 22px; border: 1px solid #70404a; border-radius: 16px; background: #151c2a; box-shadow: 0 18px 60px #0009; }
-    .santa-donation h2 { margin: 0 0 8px; color: #ff7479; }
-    .santa-donation p { color: #c6c8d3; line-height: 1.45; }
+    .santa-donation { width: min(360px, 88vw); padding: 26px 24px; border: 1px solid #70404a; border-radius: 18px; background: linear-gradient(145deg, #1b2233, #121722); box-shadow: 0 18px 60px #0009; }
+    .santa-donation h2 { margin: 0 0 12px; color: #ffe0a3; font-size: 22px; }
+    .santa-donation p { margin: 0 0 20px; color: #d5d8e2; line-height: 1.55; }
     .santa-donation-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    .santa-donation-actions button:first-child { background: #b52e43; }
-    .santa-donation small { display: block; margin-top: 14px; color: #9299aa; }
+    .santa-donation-actions button:first-child { background: #b52e43; border-color: #e06470; }
+    .santa-donation small { display: block; margin-top: 16px; color: #9299aa; font-size: 11px; }
     @media (max-width: 600px) { main { padding: 8px !important; } canvas { max-height: calc(100vh - 190px); } }
   `;
   document.head.append(style);
@@ -30,10 +32,10 @@
     const overlay = document.querySelector('#overlay');
     start.style.display = 'none';
     document.querySelector('#description').innerHTML = `<div class="santa-donation">
-      <h2>Become Santa for someone 🎁</h2>
-      <p>${reason} · Gifts collected: ${window.score || document.querySelector('#score').textContent}<br><br>If this little nightmare made you smile, send a voluntary gift to help brighten someone’s Christmas.</p>
-      <div class="santa-donation-actions"><button id="donate-gift" type="button">DONATE A GIFT</button><button id="play-again" type="button">PLAY AGAIN</button></div>
-      <small>Donations are optional. The game stays free to play.</small>
+      <h2>Thank you for playing.</h2>
+      <p>If you would like to help bring a small Christmas gift to someone, you can contribute ₹199.</p>
+      <div class="santa-donation-actions"><button id="donate-gift" type="button">GIVE A GIFT</button><button id="play-again" type="button">PLAY AGAIN</button></div>
+      <small>Completely optional. The game is free to play.</small>
     </div>`;
     document.querySelector('#play-again').onclick = () => { start.style.display = ''; reset(); };
     document.querySelector('#donate-gift').onclick = donate;
