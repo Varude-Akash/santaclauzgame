@@ -43,7 +43,7 @@
 
   const overlay = document.querySelector('#overlay');
   const originalStart = overlay.querySelector('#start');
-  overlay.innerHTML = `<div class="intro-panel"><div class="intro-kicker">✦ A WINTER NIGHTMARE</div><h1 class="intro-title">SANTA<br><span>DEVIL</span></h1><p class="intro-copy">Run through the snow, collect what you can, and stay ahead of the thing behind you.</p><div class="intro-meta"><span>← → / A D move</span><span>W / ↑ / Space jump</span><span>Touch controls supported</span></div></div>`;
+  overlay.innerHTML = `<div class="intro-panel"><div class="intro-kicker">✦ A WINTER NIGHTMARE</div><h1 class="intro-title">SANTA<br><span>DEVIL</span></h1><p class="intro-copy">Run through the snow, collect what you can, and stay ahead of the thing behind you.</p><div class="intro-meta"><span>← → / A D move</span><span>W / ↑ / Space jump</span><span>Touch controls supported</span></div></div><div id="emoji" hidden></div><div id="heading" hidden></div><div id="description"></div>`;
   overlay.querySelector('.intro-panel').append(originalStart);
   originalStart.textContent = 'ENTER THE NIGHT';
 
@@ -60,6 +60,7 @@
     originalDie(reason);
     const start = document.querySelector('#start');
     const overlay = document.querySelector('#overlay');
+    overlay.querySelector('.intro-panel').style.display = 'none';
     start.style.display = 'none';
     document.querySelector('#description').innerHTML = `<div class="santa-donation">
       <div class="santa-art" aria-hidden="true"><i class="santa-mark"></i></div>
