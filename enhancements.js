@@ -6,6 +6,16 @@
     main { width: 100vw !important; min-height: 100vh; border-radius: 0 !important; box-sizing: border-box; }
     main > div[style*="position:relative"] { flex: 1; display: flex; align-items: center; justify-content: center; }
     canvas { box-shadow: 0 18px 50px #0006; }
+    #overlay { background: radial-gradient(circle at 50% 28%, #26395fcc, #080b13f2 68%); backdrop-filter: blur(2px); }
+    .intro-panel { width: min(520px, 88vw); text-align: left; padding: 30px; border: 1px solid #ffffff1c; border-radius: 24px; background: linear-gradient(145deg, #172236dd, #0b101be8); box-shadow: 0 24px 80px #0008; animation: intro-rise .65s cubic-bezier(.2,.8,.2,1) both; }
+    .intro-kicker { margin-bottom: 12px; color: #ffd982; font-size: 12px; font-weight: 800; letter-spacing: .2em; }
+    .intro-title { margin: 0; color: #fff; font-size: clamp(36px, 8vw, 66px); line-height: .95; letter-spacing: -.05em; text-shadow: 0 5px 22px #0008; }
+    .intro-title span { color: #ff6570; }
+    .intro-copy { max-width: 360px; margin: 18px 0 24px; color: #c8d1df; font-size: 15px; line-height: 1.55; }
+    .intro-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .intro-meta span { padding: 7px 10px; border: 1px solid #ffffff18; border-radius: 99px; color: #aebbd0; background: #ffffff08; font-size: 12px; }
+    .intro-panel #start { min-width: 160px; padding: 14px 24px; border-color: #ff6874; box-shadow: 0 10px 28px #b52e4338; }
+    @keyframes intro-rise { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
     #fullscreen { padding: 8px 12px; font-size: 12px; }
     .santa-donation { width: min(440px, 88vw); padding: 34px 32px; border: 1px solid #70404a; border-radius: 20px; background: linear-gradient(145deg, #1b2233, #121722); box-shadow: 0 18px 60px #0009; }
     .santa-donation::before { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: 20px; background: linear-gradient(120deg, transparent 20%, #ffffff0d 42%, transparent 62%); transform: translateX(-100%); animation: santa-sheen 4.8s ease-in-out infinite; }
@@ -26,6 +36,12 @@
     @media (max-width: 600px) { main { padding: 8px !important; } canvas { max-height: calc(100vh - 190px); } }
   `;
   document.head.append(style);
+
+  const overlay = document.querySelector('#overlay');
+  const originalStart = overlay.querySelector('#start');
+  overlay.innerHTML = `<div class="intro-panel"><div class="intro-kicker">✦ A WINTER NIGHTMARE</div><h1 class="intro-title">SANTA<br><span>DEVIL</span></h1><p class="intro-copy">Run through the snow, collect what you can, and stay ahead of the thing behind you.</p><div class="intro-meta"><span>← → / A D move</span><span>W / ↑ / Space jump</span><span>Touch controls supported</span></div></div>`;
+  overlay.querySelector('.intro-panel').append(originalStart);
+  originalStart.textContent = 'ENTER THE NIGHT';
 
   const header = document.querySelector('header');
   const fullscreen = document.createElement('button');
@@ -53,6 +69,30 @@
     document.querySelector('#donate-gift').onclick = donate;
     overlay.style.display = 'flex';
   };
+
+  let audioContext, ambience;
+  function startAudio() {
+    audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (audioContext.state === 'suspended') audioContext.resume();
+    if (ambience) return;
+    const gain = audioContext.createGain();
+    gain.gain.value = .018;
+    const oscillator = audioContext.createOscillator();
+    oscillator.type = 'sine'; oscillator.frequency.value = 92;
+    oscillator.connect(gain).connect(audioContext.destination); oscillator.start();
+    ambience = {gain, oscillator};
+  }
+  function tone(frequency, duration, type = 'sine', volume = .045) {
+    if (!audioContext) return;
+    const oscillator = audioContext.createOscillator(), gain = audioContext.createGain(), now = audioContext.currentTime;
+    oscillator.type = type; oscillator.frequency.setValueAtTime(frequency, now); oscillator.frequency.exponentialRampToValueAtTime(Math.max(40, frequency * .72), now + duration);
+    gain.gain.setValueAtTime(volume, now); gain.gain.exponentialRampToValueAtTime(.001, now + duration);
+    oscillator.connect(gain).connect(audioContext.destination); oscillator.start(now); oscillator.stop(now + duration);
+  }
+  originalStart.addEventListener('click', () => { startAudio(); tone(220, .22, 'triangle', .08); });
+  window.addEventListener('keydown', event => { if (['ArrowUp', 'w', ' '].includes(event.key)) { startAudio(); tone(360, .12, 'triangle', .055); } });
+  const previousDie = window.die;
+  window.die = function (reason) { tone(150, .45, 'sawtooth', .055); previousDie(reason); };
 
   async function donate() {
     const button = document.querySelector('#donate-gift');
