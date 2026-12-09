@@ -17,12 +17,16 @@
     .intro-panel #start { min-width: 160px; padding: 14px 24px; border-color: #ff6874; box-shadow: 0 10px 28px #b52e4338; }
     @keyframes intro-rise { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
     #fullscreen { padding: 8px 12px; font-size: 12px; }
-    .santa-donation { width: min(440px, 88vw); padding: 34px 32px; border: 1px solid #70404a; border-radius: 20px; background: linear-gradient(145deg, #1b2233, #121722); box-shadow: 0 18px 60px #0009; }
+    .santa-donation { width: min(520px, 88vw); box-sizing: border-box; padding: 44px 48px; border: 1px solid #70404a; border-radius: 24px; background: linear-gradient(145deg, #1b2233, #121722); box-shadow: 0 24px 80px #0009; text-align: center; }
     .santa-donation::before { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: 20px; background: linear-gradient(120deg, transparent 20%, #ffffff0d 42%, transparent 62%); transform: translateX(-100%); animation: santa-sheen 4.8s ease-in-out infinite; }
     .santa-donation { position: relative; overflow: hidden; animation: santa-pop .42s cubic-bezier(.2,.8,.2,1) both; }
-    .santa-mark { width: 62px; height: 62px; margin: 0 auto 18px; border: 1px solid #e6b65f88; border-radius: 50%; display: grid; place-items: center; color: #ffe0a3; font-size: 29px; box-shadow: 0 0 0 8px #e6b65f0d, 0 0 36px #e6b65f22; animation: santa-glow 2.4s ease-in-out infinite; }
+    .santa-art { position: relative; height: 82px; margin: -6px auto 24px; overflow: hidden; border-radius: 18px; background: linear-gradient(#1c2940, #25334a); }
+    .santa-art::before { content: ''; position: absolute; width: 54px; height: 54px; top: 12px; right: 22%; border-radius: 50%; background: #ffe8b0; box-shadow: 0 0 30px #ffe8b066; }
+    .santa-art::after { content: ''; position: absolute; width: 58px; height: 58px; top: 7px; right: calc(22% - 13px); border-radius: 50%; background: #1c2940; transform: translateX(14px); }
+    .santa-mark { position: absolute; width: 7px; height: 7px; left: 24%; top: 25px; border-radius: 50%; background: #ffe8b0; box-shadow: 54px 19px #d9e7ff, 94px -7px #ffe8b0, 137px 27px #d9e7ff; animation: santa-twinkle 2.8s ease-in-out infinite; }
     .santa-donation h2 { margin: 0 0 14px; color: #ffe0a3; font-size: 25px; font-weight: 800; letter-spacing: .2px; }
-    .santa-donation h2::before { content: '✦'; display: inline-block; margin-right: 10px; color: #ff6268; }
+    .santa-donation h2::before { content: ''; display: inline-block; width: 34px; height: 2px; margin: 0 12px 7px 0; background: #ff6268; }
+    .santa-donation h2::after { content: ''; display: inline-block; width: 34px; height: 2px; margin: 0 0 7px 12px; background: #ff6268; }
     .santa-donation p { margin: 0 0 24px; color: #d5d8e2; line-height: 1.55; font-size: 15px; }
     .santa-amount { display: flex; align-items: center; margin: 0 0 18px; border: 1px solid #525969; border-radius: 10px; background: #0d121d; overflow: hidden; }
     .santa-amount span { padding-left: 13px; color: #ffe0a3; font-weight: 800; }
@@ -32,7 +36,7 @@
     .santa-donation small { display: block; margin-top: 16px; color: #9299aa; font-size: 11px; }
     @keyframes santa-pop { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
     @keyframes santa-sheen { 0%, 55% { transform: translateX(-100%); } 80%, 100% { transform: translateX(100%); } }
-    @keyframes santa-glow { 0%, 100% { box-shadow: 0 0 0 8px #e6b65f0d, 0 0 24px #e6b65f1c; } 50% { box-shadow: 0 0 0 10px #e6b65f12, 0 0 42px #e6b65f38; } }
+    @keyframes santa-twinkle { 0%, 100% { opacity: .45; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.3); } }
     @media (max-width: 600px) { main { padding: 8px !important; } canvas { max-height: calc(100vh - 190px); } }
   `;
   document.head.append(style);
@@ -58,7 +62,7 @@
     const overlay = document.querySelector('#overlay');
     start.style.display = 'none';
     document.querySelector('#description').innerHTML = `<div class="santa-donation">
-      <div class="santa-mark" aria-hidden="true">✦</div>
+      <div class="santa-art" aria-hidden="true"><i class="santa-mark"></i></div>
       <h2>Become a Santa</h2>
       <p>Support a small Christmas gift for someone who needs one.</p>
       <label class="santa-amount"><span>$</span><input id="donation-amount" type="number" min="1" max="5000" step="1" value="2" inputmode="decimal" aria-label="Donation amount in US dollars"></label>
