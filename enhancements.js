@@ -7,10 +7,10 @@
     main > div[style*="position:relative"] { flex: 1; display: flex; align-items: center; justify-content: center; }
     canvas { box-shadow: 0 18px 50px #0006; }
     #fullscreen { padding: 8px 12px; font-size: 12px; }
-    .santa-donation { width: min(360px, 88vw); padding: 26px 24px; border: 1px solid #70404a; border-radius: 18px; background: linear-gradient(145deg, #1b2233, #121722); box-shadow: 0 18px 60px #0009; }
-    .santa-donation h2 { margin: 0 0 12px; color: #ffe0a3; font-size: 22px; }
-    .santa-donation h2::before { content: '✦'; display: inline-block; margin-right: 9px; color: #ff6268; }
-    .santa-donation p { margin: 0 0 20px; color: #d5d8e2; line-height: 1.55; }
+    .santa-donation { width: min(440px, 88vw); padding: 34px 32px; border: 1px solid #70404a; border-radius: 20px; background: linear-gradient(145deg, #1b2233, #121722); box-shadow: 0 18px 60px #0009; }
+    .santa-donation h2 { margin: 0 0 14px; color: #ffe0a3; font-size: 25px; font-weight: 800; letter-spacing: .2px; }
+    .santa-donation h2::before { content: '✦'; display: inline-block; margin-right: 10px; color: #ff6268; }
+    .santa-donation p { margin: 0 0 24px; color: #d5d8e2; line-height: 1.55; font-size: 15px; }
     .santa-amount { display: flex; align-items: center; margin: 0 0 18px; border: 1px solid #525969; border-radius: 10px; background: #0d121d; overflow: hidden; }
     .santa-amount span { padding-left: 13px; color: #ffe0a3; font-weight: 800; }
     .santa-amount input { width: 100%; border: 0; outline: 0; padding: 11px 12px 11px 7px; color: white; background: transparent; font: inherit; }
@@ -36,11 +36,11 @@
     const overlay = document.querySelector('#overlay');
     start.style.display = 'none';
     document.querySelector('#description').innerHTML = `<div class="santa-donation">
-      <h2>Thank you for playing.</h2>
-      <p>If you would like to help bring a small Christmas gift to someone, you can choose an amount below.</p>
+      <h2>Become a Santa</h2>
+      <p>Support a small Christmas gift for someone who needs one.</p>
       <label class="santa-amount"><span>$</span><input id="donation-amount" type="number" min="1" max="5000" step="1" value="2" inputmode="decimal" aria-label="Donation amount in US dollars"></label>
-      <div class="santa-donation-actions"><button id="donate-gift" type="button">GIVE A GIFT</button><button id="play-again" type="button">PLAY AGAIN</button></div>
-      <small>Completely optional. The game is free to play.</small>
+      <div class="santa-donation-actions"><button id="donate-gift" type="button">BECOME A SANTA</button><button id="play-again" type="button">PLAY AGAIN</button></div>
+      <small>Optional support · The game is free to play.</small>
     </div>`;
     document.querySelector('#play-again').onclick = () => { start.style.display = ''; reset(); };
     document.querySelector('#donate-gift').onclick = donate;
