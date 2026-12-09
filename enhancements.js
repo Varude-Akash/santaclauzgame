@@ -27,6 +27,8 @@
     .santa-donation h2 { margin: 0 0 14px; color: #ffe0a3; font-size: 25px; font-weight: 800; letter-spacing: .2px; }
     .santa-donation h2::before { content: ''; display: inline-block; width: 34px; height: 2px; margin: 0 12px 7px 0; background: #ff6268; }
     .santa-donation h2::after { content: ''; display: inline-block; width: 34px; height: 2px; margin: 0 0 7px 12px; background: #ff6268; }
+    .santa-message { margin: 0 auto 24px; color: #f7f8fb; font-size: clamp(24px, 5vw, 34px); font-weight: 850; letter-spacing: -.035em; line-height: 1.02; }
+    .santa-message strong { display: block; color: #ff7479; font-weight: 850; }
     .santa-donation p { margin: 0 0 24px; color: #d5d8e2; line-height: 1.55; font-size: 15px; }
     .santa-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 0 0 13px; }
     .santa-preset { padding: 13px 8px; border-color: #596277; background: #0d121d; color: #d9e3f2; font-size: 16px; }
@@ -68,8 +70,8 @@
     start.style.display = 'none';
     document.querySelector('#description').innerHTML = `<div class="santa-donation">
       <div class="santa-art" aria-hidden="true"><i class="santa-mark"></i></div>
-      <h2>Become a Santa</h2>
-      <p>Support a small Christmas gift for someone who needs one.</p>
+      <div class="santa-message">Give a child a gift.<strong>Become Santa.</strong></div>
+      <p>Choose an amount to continue.</p>
       <div class="santa-presets" aria-label="Donation amount presets"><button class="santa-preset is-selected" type="button" data-amount="1">$1</button><button class="santa-preset" type="button" data-amount="5">$5</button><button class="santa-preset" type="button" data-amount="10">$10</button><button class="santa-preset" type="button" data-amount="25">$25</button></div>
       <label class="santa-amount-label" for="donation-amount">Or choose another amount</label><label class="santa-amount"><span>$</span><input id="donation-amount" type="number" min="1" max="5000" step="1" value="1" inputmode="decimal" aria-label="Custom donation amount in US dollars"></label>
       <div class="santa-donation-actions"><button id="donate-gift" type="button">BECOME A SANTA</button><button id="play-again" type="button">PLAY AGAIN</button></div>
