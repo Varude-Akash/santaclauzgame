@@ -2,6 +2,11 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
+  window.gtag('config', 'G-RKRKPDBPYL');
+  const ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-RKRKPDBPYL';
+  document.head.append(ga);
   const gtm = document.createElement('script');
   gtm.async = true;
   gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PHXVBDNJ';
