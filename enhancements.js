@@ -43,15 +43,20 @@
     .santa-message { margin: 0 auto 24px; color: #f7f8fb; font-size: clamp(24px, 5vw, 34px); font-weight: 850; letter-spacing: -.035em; line-height: 1.02; }
     .santa-message strong { display: block; color: #ff7479; font-weight: 850; }
     .santa-donation p { margin: 0 0 24px; color: #d5d8e2; line-height: 1.55; font-size: 15px; }
-    .santa-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 0 0 13px; }
+    .santa-presets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0 0 16px; }
     .santa-preset { padding: 13px 8px; border-color: #596277; background: #0d121d; color: #d9e3f2; font-size: 16px; }
     .santa-preset.is-selected { border-color: #ff6874; background: #922c3e; color: white; box-shadow: 0 0 0 2px #ff687433; }
     .santa-amount { display: flex; align-items: center; margin: 0 0 22px; border: 1px solid #596277; border-radius: 11px; background: #0d121d; overflow: hidden; }
     .santa-amount span { padding-left: 16px; color: #ffe0a3; font-size: 20px; font-weight: 800; }
     .santa-amount input { width: 100%; border: 0; outline: 0; padding: 14px 14px 14px 9px; color: white; background: transparent; font: inherit; font-size: 18px; }
     .santa-amount-label { display: block; margin: 0 0 7px; color: #9faabd; font-size: 12px; text-align: left; }
-    .santa-donation-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    .santa-donation-actions button:first-child { background: #b52e43; border-color: #e06470; }
+    .santa-donation-actions { display: grid; gap: 11px; }
+    .santa-donation-actions button:first-child { min-height: 74px; display: flex; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(135deg, #c23b50, #8f263b); border-color: #e06470; font-size: 18px; box-shadow: 0 12px 28px #b52e4340; }
+    .santa-donation-actions button:first-child small { margin: 0; color: #ffd7d9; font-size: 11px; font-weight: 500; }
+    .gift-icon { position: relative; display: inline-block; width: 27px; height: 22px; border: 2px solid #ffe0a3; border-radius: 3px; background: #d84a5a; box-shadow: inset 8px 0 #ffe0a344; }
+    .gift-icon::before { content: ''; position: absolute; left: 10px; top: -5px; width: 4px; height: 27px; background: #ffe0a3; }
+    .gift-icon::after { content: ''; position: absolute; left: 4px; top: -9px; width: 16px; height: 8px; border: 2px solid #ffe0a3; border-bottom: 0; border-radius: 10px 10px 0 0; }
+    .santa-donation-actions button:last-child { width: 100%; background: transparent; }
     .santa-donation small { display: block; margin-top: 16px; color: #9299aa; font-size: 11px; }
     @keyframes santa-pop { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
     @keyframes santa-sheen { 0%, 55% { transform: translateX(-100%); } 80%, 100% { transform: translateX(100%); } }
@@ -87,7 +92,7 @@
       <p>Choose an amount to continue.</p>
       <div class="santa-presets" aria-label="Donation amount presets"><button class="santa-preset is-selected" type="button" data-amount="1">$1</button><button class="santa-preset" type="button" data-amount="5">$5</button><button class="santa-preset" type="button" data-amount="10">$10</button><button class="santa-preset" type="button" data-amount="25">$25</button></div>
       <label class="santa-amount-label" for="donation-amount">Or choose another amount</label><label class="santa-amount"><span>$</span><input id="donation-amount" type="number" min="1" max="5000" step="1" value="1" inputmode="decimal" aria-label="Custom donation amount in US dollars"></label>
-      <div class="santa-donation-actions"><button id="donate-gift" type="button">BECOME A SANTA</button><button id="play-again" type="button">PLAY AGAIN</button></div>
+      <div class="santa-donation-actions"><button id="donate-gift" type="button"><span class="gift-icon" aria-hidden="true"></span><span>BECOME A SANTA<small>Support a child’s Christmas gift</small></span></button><button id="play-again" type="button">PLAY AGAIN</button></div>
       <small>Optional support · The game is free to play.</small>
     </div>`;
     document.querySelector('#play-again').onclick = () => { start.style.display = ''; reset(); };
@@ -138,8 +143,8 @@
       new window.Razorpay({key: order.keyId, amount: order.amount, currency: order.currency, name: 'Santa Devil', description: 'A voluntary Christmas gift for someone', order_id: order.orderId, handler: async payment => {
         const verify = await fetch('/api/razorpay-verify-payment', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({orderId: payment.razorpay_order_id, paymentId: payment.razorpay_payment_id, razorpaySignature: payment.razorpay_signature})});
         button.textContent = verify.ok ? 'THANK YOU, SANTA ❤️' : 'PAYMENT NEEDS REVIEW';
-      }, modal: {ondismiss: () => {button.disabled = false; button.textContent = 'DONATE A GIFT';}}}).open();
-    } catch (error) { button.disabled = false; button.textContent = 'DONATE A GIFT'; document.querySelector('#message').textContent = error.message; }
+      }, modal: {ondismiss: () => {button.disabled = false; button.textContent = 'BECOME A SANTA';}}}).open();
+    } catch (error) { button.disabled = false; button.textContent = 'BECOME A SANTA'; document.querySelector('#message').textContent = error.message; }
   }
 
   function loadRazorpay() {
