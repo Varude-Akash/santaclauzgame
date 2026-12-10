@@ -1,4 +1,12 @@
 (function () {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  const gtm = document.createElement('script');
+  gtm.async = true;
+  gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PHXVBDNJ';
+  document.head.append(gtm);
+
   const style = document.createElement('style');
   style.textContent = `
     html, body { min-height: 100%; }
@@ -159,6 +167,40 @@
       glow.addColorStop(1, 'rgba(255,245,204,0)');
       context.fillStyle = glow;
       context.fillRect(430, 0, 200, 150);
+      context.save();
+      context.translate(-camera, 0);
+      context.globalCompositeOperation = 'screen';
+      if (p) {
+        const playerGlow = context.createRadialGradient(p.x + p.w / 2, p.y + p.h / 2, 2, p.x + p.w / 2, p.y + p.h / 2, 32);
+        playerGlow.addColorStop(0, 'rgba(102, 232, 189, .32)');
+        playerGlow.addColorStop(1, 'rgba(102, 232, 189, 0)');
+        context.fillStyle = playerGlow;
+        context.beginPath(); context.arc(p.x + p.w / 2, p.y + p.h / 2, 32, 0, Math.PI * 2); context.fill();
+      }
+      if (typeof santa === 'number') {
+        const devilGlow = context.createRadialGradient(santa + 24, 270, 4, santa + 24, 270, 55);
+        devilGlow.addColorStop(0, 'rgba(255, 51, 70, .28)');
+        devilGlow.addColorStop(1, 'rgba(255, 51, 70, 0)');
+        context.fillStyle = devilGlow;
+        context.beginPath(); context.arc(santa + 24, 270, 55, 0, Math.PI * 2); context.fill();
+      }
+      context.globalCompositeOperation = 'source-over';
+      if (Array.isArray(platforms)) platforms.forEach(platform => {
+        if (platform.x + platform.w < camera - 20 || platform.x > camera + 660) return;
+        context.fillStyle = 'rgba(5, 9, 18, .28)';
+        context.fillRect(platform.x + 5, platform.y + platform.h, platform.w - 10, 7);
+        context.strokeStyle = platform.kind === 'fall' ? 'rgba(255, 111, 120, .65)' : 'rgba(255,255,255,.12)';
+        context.lineWidth = 1;
+        context.strokeRect(platform.x, platform.y, platform.w, platform.h);
+      });
+      if (Array.isArray(gifts)) gifts.forEach(gift => {
+        if (gift.used || gift.x < camera - 20 || gift.x > camera + 660) return;
+        const pulse = 17 + Math.sin((t + gift.x) * .08) * 4;
+        context.strokeStyle = 'rgba(255, 213, 107, .18)';
+        context.lineWidth = 2;
+        context.beginPath(); context.arc(gift.x, gift.y, pulse, 0, Math.PI * 2); context.stroke();
+      });
+      context.restore();
       const shade = context.createRadialGradient(320, 175, 115, 320, 175, 355);
       shade.addColorStop(0, 'rgba(0,0,0,0)');
       shade.addColorStop(1, 'rgba(3,5,12,.34)');
